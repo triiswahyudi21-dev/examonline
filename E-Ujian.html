@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Aplikasi Ujian CBT SMP NEGERI 3 BESUKI ✨</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            min-height: 100vh; padding: 20px; color: #111;
+        }
+        .container {
+            max-width: 1200px; margin: 0 auto;
+            background: rgba(255,255,255,0.95); border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08); padding: 25px;
+        }
+        h2, h3 { color: #1b5e20; border-bottom: 3px solid #a5d6a7; padding-bottom: 8px; margin-bottom: 20px; font-weight: 700; }
+        .btn {
+            padding: 10px 20px; border: none; border-radius: 30px; cursor: pointer;
+            font-weight: 600; font-size: 14px; margin: 4px; transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); white-space: nowrap;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary { background: #42a5f5; color: white; }
+        .btn-success { background: #66bb6a; color: white; }
+        .btn-danger { background: #ef5350; color: white; }
+        .btn-nav-beranda { background: #81c784; color: white; font-size: 17px; padding: 14px 30px; }
+        .btn-nav-admin { background: #42a5f5; color: white; font-size: 17px; padding: 14px 30px; }
+        .btn-nav-siswa { background: #ffb74d; color: #111; font-size: 17px; padding: 14px 30px; }
+        .btn-warning { background: #ffb74d; color: #111; }
+        form {
+            background: rgba(255,255,255,0.8); padding: 20px; border-radius: 16px;
+            margin-bottom: 20px; border: 1px solid #c8e6c9;
+        }
+        label { font-weight: 600; margin-top: 12px; display: block; color: #1b5e20; }
+        input, select, textarea {
+            width: 100%; padding: 10px; border: 2px solid #c8e6c9; border-radius: 10px;
+            font-size: 15px; background: white; color: #111;
+        }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+        th, td { padding: 12px; background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        th { background: #c8e6c9; color: #1b5e20; }
+        .hidden { display: none; }
+        .header-area { text-align: center; margin-bottom: 20px; }
+        .header-sekolah { font-size: 28px; font-weight: 800; color: #1b5e20; }
+        .header-area img { height: 100px; margin: 10px 0; border-radius: 50%; background: white; padding: 5px; }
+        .header-cbt { font-weight: 700; color: #1b5e20; font-size: 18px; }
+        .menu-nav {
+            display: flex; justify-content: center; gap: 20px;
+            background: #2e7d32; padding: 15px; border-radius: 50px; margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .split { display: flex; gap: 20px; }
+        .timer-box {
+            background: #fff9c4; border: 2px solid #fdd835; padding: 12px;
+            font-weight: bold; text-align: center; border-radius: 12px;
+        }
+        .pg-row {
+            background: white; padding: 15px; border-radius: 12px; margin-bottom: 12px;
+            border-left: 5px solid #66bb6a;
+        }
+        .pg-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+        .pg-options label {
+            display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+            background: #f1f8e9; border-radius: 8px; cursor: pointer; border: 2px solid transparent;
+        }
+        .pg-options label:hover { background: #c8e6c9; border-color: #66bb6a; }
+        .pg-options input[type="radio"] { transform: scale(1.2); accent-color: #1e88e5; }
+        .soal-text { font-size: 20px; font-weight: 600; color: #1b5e20; }
+        .panel-siswa { border: 3px solid #ffb74d; background: #fff8e1; border-radius: 16px; padding: 15px; }
+        .panel-admin { border: 3px solid #42a5f5; background: #e3f2fd; border-radius: 16px; padding: 15px; }
+        .img-soal-preview { max-width: 100%; max-height: 180px; margin-top: 8px; border-radius: 8px; }
+        .card-soal { background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; border-left: 4px solid #42a5f5; position: relative; }
+        .kode-box {
+            font-size: 32px; font-weight: 800; color: #1565c0; letter-spacing: 6px;
+            background: #e3f2fd; padding: 12px 25px; border-radius: 14px;
+            display: inline-block; margin: 10px 0; border: 2px solid #42a5f5;
+        }
+        @media (max-width: 768px) {
+            .split { flex-direction: column; }
+            .menu-nav { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-area">
+        <div class="header-sekolah">SMP NEGERI 3 BESUKI</div>
+        <img src="https://i.ibb.co.com/NgTwN2zx/LOGO.png" alt="LOGO">
+        <div class="header-cbt">CBT EXAM</div>
+    </div>
+
+    <div class="menu-nav" id="main-menu-nav">
+        <button class="btn btn-nav-beranda" onclick="switchView('view-main')">🏠 Beranda</button>
+        <button class="btn btn-nav-admin" onclick="aksesPanelAdmin()">👩‍🏫 Admin</button>
+        <button class="btn btn-nav-siswa" onclick="switchView('view-siswa-login')">🎓 Menu Siswa</button>
+        <button class="btn btn-logout hidden" id="btn-logout-siswa" onclick="logoutSiswa()">🚪 Logout</button>
+    </div>
+
+    <!-- VIEW MAIN -->
+    <div id="view-main" class="view">
+        <div style="text-align:center; padding:50px 10px;">
+            <h2>✨ Aplikasi Ujian CBT ✨</h2>
+            <p>Pilih <b>Admin</b> untuk membuat soal atau <b>Menu Siswa</b> untuk ujian.</p>
+            <p>Atau gunakan <b>Kode Ujian</b> dari admin untuk langsung mengerjakan.</p>
+        </div>
+    </div>
+
+    <!-- VIEW ADMIN -->
+    <div id="view-admin" class="view hidden">
+        <div class="panel-admin">
+            <h2>👩‍🏫 Panel Admin</h2>
+            <button class="btn btn-success" onclick="exportToExcel()">📊 Unduh CSV</button>
+            <button class="btn btn-danger" onclick="hapusSemuaData()">🗑 Kosongkan Data</button>
+            <button class="btn btn-primary" onclick="renderRekapNilai()">📋 Muat Data Nilai</button>
+
+            <div style="margin-top:15px; background:#fff; padding:15px; border-radius:12px;">
+                <h4>🔐 Ganti Password Admin</h4>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input type="password" id="admin-old-pass" placeholder="Password lama" style="flex:1;">
+                    <input type="password" id="admin-new-pass" placeholder="Password baru" style="flex:1;">
+                    <input type="password" id="admin-confirm-pass" placeholder="Konfirmasi" style="flex:1;">
+                    <button class="btn btn-primary" onclick="gantiPasswordAdmin()">💾 Simpan</button>
+                </div>
+            </div>
+
+            <h3>📝 Buat Jadwal & Struktur Soal</h3>
+            <form id="form-buat-ujian">
+                <div class="split">
+                    <div style="flex:1">
+                        <label>📚 Kelas:</label>
+                        <select id="adm-kelas">
+                            <option>7A</option><option>7B</option><option>7C</option><option>7D</option>
+                            <option>8A</option><option>8B</option><option>8C</option><option>8D</option>
+                            <option>9A</option><option>9B</option><option>9C</option><option>9D</option>
+                        </select>
+                        <label>📖 Mapel:</label>
+                        <select id="adm-mapel">
+                            <option>PAI</option><option>PP</option><option>Bahasa Indonesia</option>
+                            <option>Bahasa Inggris</option><option>Matematika</option><option>IPS</option>
+                            <option>IPA</option><option>Seni Budaya</option><option>TI</option>
+                            <option>PJOK</option><option>Bahasa Madura</option>
+                        </select>
+                        <label>📅 Semester:</label>
+                        <select id="adm-semester"><option>Ganjil</option><option>Genap</option></select>
+                        <label>🗓 Tapel:</label>
+                        <select id="adm-tapel-select" onchange="handleTapelChange()">
+                            <option>2025/2026</option><option>2026/2027</option>
+                            <option value="tambah">➕ Tambah...</option>
+                        </select>
+                        <input type="text" id="adm-tapel-custom" class="hidden" placeholder="Contoh: 2027/2028">
+                    </div>
+                    <div style="flex:1">
+                        <label>📋 Jenis:</label>
+                        <select id="adm-jenis"><option>UH</option><option>UTS</option><option>SAS</option></select>
+                        <label>📆 Tanggal:</label>
+                        <input type="date" id="adm-tanggal" required>
+                        <label>⏱ Timer (menit):</label>
+                        <select id="adm-timer"><option value="60">60</option><option value="90">90</option><option value="120">120</option></select>
+                        <label>🛠 Metode Soal:</label>
+                        <select id="adm-metode" onchange="aturMetodeSoal()">
+                            <option value="manual">✍ Tulis Manual</option>
+                            <option value="upload">📂 Upload Berkas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="section-metode-upload" class="hidden" style="background:#e8f5e9; padding:15px; border-radius:12px; margin-top:15px;">
+                    <label>📤 Upload Soal (PDF/Gambar) Maks 4MB:</label>
+                    <input type="file" id="adm-file" accept="image/*,application/pdf">
+                    <div id="preview-upload-guru" style="display:none; margin-top:10px;"><div id="view-file-guru"></div></div>
+                    <label>🔑 Kunci Jawaban & Skor:</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="number" id="adm-jumlah-soal-upload" placeholder="Jumlah Soal" style="width:150px;">
+                        <button type="button" class="btn btn-primary" onclick="generateKunciUpload()">⚡ Generate</button>
+                    </div>
+                    <div id="wrapper-kunci-upload" style="max-height:200px; overflow-y:auto; display:none;"></div>
+                </div>
+
+                <div id="section-metode-manual" style="background:#f1f8e9; padding:15px; border-radius:12px; margin-top:15px;">
+                    <h4>✍ Soal Manual</h4>
+                    <div id="wrapper-soal-manual"></div>
+                    <button type="button" class="btn btn-warning" onclick="tambahKartuSoalManual()">➕ Tambah Soal</button>
+                </div>
+
+                <button type="button" class="btn btn-success" onclick="simpanPaketUjianSistem()" style="width:100%; margin-top:15px; padding:14px;">💾 Simpan & Rilis Paket Ujian</button>
+            </form>
+
+            <h3>📋 Daftar Ujian</h3>
+            <table id="tabel-ujian">
+                <thead><tr><th>Kelas</th><th>Mapel</th><th>Ujian</th><th>Durasi</th><th>Kode Ujian</th><th>Aksi</th></tr></thead>
+                <tbody></tbody>
+            </table>
+
+            <h3 style="margin-top:20px;">📊 Rekap Nilai Siswa</h3>
+            <table id="tabel-rekap-nilai">
+                <thead><tr><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Skor</th><th>Maks</th><th>Waktu</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- VIEW SISWA LOGIN -->
+    <div id="view-siswa-login" class="view hidden">
+        <div class="panel-siswa">
+            <h2>🎓 Akses Ujian</h2>
+            <form style="max-width:500px; margin:0 auto;">
+                <label>🔢 Kode Ujian (dari admin):</label>
+                <input type="text" id="kode-ujian-input" placeholder="Masukkan 6 digit kode" maxlength="6" style="text-align:center; font-size:24px; letter-spacing:5px; font-weight:bold;">
+                <button type="button" class="btn btn-primary" onclick="cekKodeUjian()" style="width:100%; margin-top:10px;">🔓 Verifikasi Kode</button>
+            </form>
+            <hr style="margin:20px 0;">
+            <p style="text-align:center; color:#666;">atau login manual jika kode sudah terverifikasi</p>
+            <form style="max-width:500px; margin:0 auto;">
+                <label>👤 Nama:</label>
+                <input type="text" id="sis-nama" required>
+                <label>🔒 Password (TTL DDMMYYYY):</label>
+                <input type="password" id="sis-password" required>
+                <button type="button" class="btn btn-nav-siswa" onclick="prosesLoginSiswa()" style="width:100%; margin-top:15px;">Masuk & Lanjutkan ✨</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- VIEW PILIH UJIAN -->
+    <div id="view-siswa-pilih" class="view hidden">
+        <div class="panel-siswa">
+            <h2>📌 Pilih Mata Pelajaran</h2>
+            <p>👋 <b id="lbl-siswa-nama"></b></p>
+            <form>
+                <label>🏫 Kelas:</label>
+                <select id="sis-kelas">
+                    <option>7A</option><option>7B</option><option>7C</option><option>7D</option>
+                    <option>8A</option><option>8B</option><option>8C</option><option>8D</option>
+                    <option>9A</option><option>9B</option><option>9C</option><option>9D</option>
+                </select>
+                <label>🔢 Absen:</label>
+                <input type="number" id="sis-absen" required>
+                <label>📖 Mapel:</label>
+                <select id="sis-mapel">
+                    <option>PAI</option><option>PP</option><option>Bahasa Indonesia</option>
+                    <option>Bahasa Inggris</option><option>Matematika</option><option>IPS</option>
+                    <option>IPA</option><option>Seni Budaya</option><option>TI</option>
+                    <option>PJOK</option><option>Bahasa Madura</option>
+                </select>
+                <button type="button" class="btn btn-nav-siswa" onclick="validasiDanMulaiUjian()" style="width:100%; margin-top:15px;">Mulai 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- VIEW UJIAN -->
+    <div id="view-siswa-ujian" class="view hidden">
+        <div class="panel-siswa">
+            <div class="timer-box">⏳ Sisa Waktu: <span id="countdown-timer">00:00</span></div>
+            <h2 id="lbl-ujian-judul"></h2>
+            <p>📝 Peserta: <span id="lbl-ujian-peserta"></span></p>
+            <hr>
+            <div id="kontainer-area-ujian-siswa"></div>
+            <button class="btn btn-nav-siswa" onclick="selesaiUjianTombol()" style="width:100%; margin-top:15px;">✅ Kirim Jawaban</button>
+        </div>
+    </div>
+
+    <!-- VIEW HASIL -->
+    <div id="view-siswa-hasil" class="view hidden" style="text-align:center; padding:30px;">
+        <div class="panel-siswa" style="display:inline-block; min-width:350px;">
+            <h2 style="color:#2e7d32;">🎉 Jawaban Berhasil Dikirim!</h2>
+            <p>Mata Pelajaran: <b id="res-mapel"></b></p>
+            <p style="font-size:64px; color:#1565c0; font-weight:800;" id="res-skor">0</p>
+            <p id="res-detail-poin"></p>
+            <button class="btn btn-primary" onclick="switchView('view-main')">🏠 Kembali ke Beranda</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ADMIN_PASS_KEY = 'admin_password_cbt';
+    const DEFAULT_ADMIN_PASS = 'admin123';
+    function getAdminPassword() { return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PASS; }
+    function setAdminPassword(newPass) { localStorage.setItem(ADMIN_PASS_KEY, newPass); }
+
+    let fileBase64Data = "", fileUploadedName = "", timerInterval = null, ujianAktifData = null, sessionSiswa = null;
+    let nomorSoalManualCount = 0, kodeUjianAktif = null;
+
+    function switchView(viewId) {
+        if (timerInterval && viewId !== 'view-siswa-ujian') {
+            if (confirm("Anda sedang dalam sesi ujian. Meninggalkan halaman akan membatalkan timer. Lanjutkan?")) {
+                clearInterval(timerInterval); timerInterval = null;
+            } else return;
+        }
+        document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+        document.getElementById(viewId).classList.remove('hidden');
+        if (viewId === 'view-admin') { renderTabelUjian(); renderRekapNilai(); }
+        document.getElementById('btn-logout-siswa').classList.toggle('hidden', !(sessionSiswa && viewId !== 'view-admin'));
+        document.getElementById('main-menu-nav').classList.remove('hidden');
+    }
+
+    function handleTapelChange() {
+        document.getElementById('adm-tapel-custom').classList.toggle('hidden', document.getElementById('adm-tapel-select').value !== 'tambah');
+    }
+    function getTapelValue() {
+        const sel = document.getElementById('adm-tapel-select');
+        return sel.value === 'tambah' ? (document.getElementById('adm-tapel-custom').value.trim() || '2025/2026') : sel.value;
+    }
+
+    function aksesPanelAdmin() {
+        if (sessionSiswa) { alert("Logout dulu!"); return; }
+        const pass = prompt("Password admin:");
+        if (pass === getAdminPassword()) switchView('view-admin');
+        else if (pass !== null) alert("Salah!");
+    }
+
+    function gantiPasswordAdmin() {
+        const old = document.getElementById('admin-old-pass').value.trim();
+        const newP = document.getElementById('admin-new-pass').value.trim();
+        const conf = document.getElementById('admin-confirm-pass').value.trim();
+        if (!old || !newP || !conf) return alert("Lengkapi!");
+        if (old !== getAdminPassword()) return alert("Password lama salah!");
+        if (newP !== conf) return alert("Konfirmasi tidak cocok!");
+        if (newP.length < 4) return alert("Min 4 karakter!");
+        setAdminPassword(newP);
+        alert("✅ Password diubah!");
+        ['admin-old-pass','admin-new-pass','admin-confirm-pass'].forEach(id => document.getElementById(id).value='');
+    }
+
+    function logoutSiswa() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        sessionSiswa = null; ujianAktifData = null; kodeUjianAktif = null;
+        document.getElementById('btn-logout-siswa').classList.add('hidden');
+        switchView('view-main');
+    }
+
+    function aturMetodeSoal() {
+        const m = document.getElementById('adm-metode').value;
+        document.getElementById('section-metode-manual').classList.toggle('hidden', m !== 'manual');
+        document.getElementById('section-metode-upload').classList.toggle('hidden', m !== 'upload');
+    }
+
+    document.getElementById('adm-file').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 4*1024*1024) { alert("Maks 4MB!"); this.value=""; return; }
+        fileUploadedName = file.name;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            fileBase64Data = ev.target.result;
+            document.getElementById('preview-upload-guru').style.display="block";
+            const vf = document.getElementById('view-file-guru');
+            if(fileBase64Data.includes("data:image")) vf.innerHTML = `<img src="${fileBase64Data}" style="max-width:100%; max-height:300px;">`;
+            else if(fileBase64Data.includes("application/pdf")) vf.innerHTML = `<iframe src="${fileBase64Data}" width="100%" height="350px"></iframe>`;
+            else vf.innerHTML = `<p>📄 ${fileUploadedName}</p>`;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    function generateKunciUpload() {
+        const jml = +document.getElementById('adm-jumlah-soal-upload').value;
+        const w = document.getElementById('wrapper-kunci-upload');
+        if(!jml || jml < 1) { alert("Isi jumlah soal!"); return; }
+        w.innerHTML = ""; w.style.display = "block";
+        for(let i = 1; i <= jml; i++) {
+            w.innerHTML += `<div style="display:inline-block; margin:8px; background:#e8f5e9; padding:10px 15px; border-radius:12px;">
+                <b>No.${i}</b> Kunci:<select class="up-kunci" data-no="${i}"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+                Skor:<input type="number" class="up-skor" data-no="${i}" value="2" style="width:60px;">
+            </div>`;
+        }
+    }
+
+    function tambahKartuSoalManual() {
+        nomorSoalManualCount++;
+        const no = nomorSoalManualCount;
+        const d = document.createElement('div');
+        d.className = 'card-soal'; d.id = `card-manual-${no}`;
+        d.innerHTML = `
+            <button class="btn btn-danger" onclick="hapusKartuSoalManual(${no})" style="float:right;">X</button>
+            <b>📌 Soal Nomor ${no}</b>
+            <textarea class="man-teks" placeholder="Tulis pertanyaan..." rows="3" style="margin-top:8px;" required></textarea>
+            <div style="margin-top:10px;">
+                <label>🖼 Gambar (opsional):</label>
+                <input type="file" class="man-gambar-input" accept="image/*" onchange="previewGambarSoal(this, ${no})">
+                <img class="man-gambar-preview img-soal-preview" id="preview-gambar-${no}" style="display:none;">
+                <input type="hidden" class="man-gambar-base64" value="">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+                <div>Opsi A: <input class="man-a" required></div>
+                <div>Opsi B: <input class="man-b" required></div>
+                <div>Opsi C: <input class="man-c" required></div>
+                <div>Opsi D: <input class="man-d" required></div>
+                <div>Opsi E: <input class="man-e" required></div>
+                <div>Kunci: <select class="man-kunci"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+                <div>Skor: <input type="number" class="man-skor" value="5"></div>
+            </div>`;
+        document.getElementById('wrapper-soal-manual').appendChild(d);
+    }
+    function hapusKartuSoalManual(id) { document.getElementById(`card-manual-${id}`).remove(); }
+    function previewGambarSoal(input, no) {
+        const file = input.files[0];
+        if (!file) return;
+        if (file.size > 2*1024*1024) { alert("Maks 2MB!"); input.value=""; return; }
+        const reader = new FileReader();
+        reader.onload = e => {
+            document.getElementById(`preview-gambar-${no}`).src = e.target.result;
+            document.getElementById(`preview-gambar-${no}`).style.display = 'block';
+            document.querySelector(`#card-manual-${no} .man-gambar-base64`).value = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function generateKodeUjian() {
+        return Math.floor(100000 + Math.random() * 900000).toString();
+    }
+
+    function simpanPaketUjianSistem() {
+        const kelas = document.getElementById('adm-kelas').value;
+        const mapel = document.getElementById('adm-mapel').value;
+        const semester = document.getElementById('adm-semester').value;
+        const tapel = getTapelValue();
+        const jenis = document.getElementById('adm-jenis').value;
+        const tanggal = document.getElementById('adm-tanggal').value;
+        const timer = document.getElementById('adm-timer').value;
+        const metode = document.getElementById('adm-metode').value;
+
+        if (!kelas || !tapel || !tanggal || !timer) { alert("Lengkapi identitas!"); return; }
+
+        let listSoal = [];
+        if (metode === 'upload') {
+            const k = document.querySelectorAll('.up-kunci');
+            const s = document.querySelectorAll('.up-skor');
+            if (!fileBase64Data || k.length === 0) { alert("Upload & generate kunci!"); return; }
+            for (let i = 0; i < k.length; i++) {
+                listSoal.push({
+                    nomor: k[i].dataset.no,
+                    teks: "", a: "", b: "", c: "", d: "", e: "",
+                    kunci: k[i].value,
+                    skor: parseFloat(s[i].value) || 0,
+                    gambar: ""
+                });
+            }
+        } else {
+            const cards = document.querySelectorAll('.card-soal');
+            if (cards.length === 0) { alert("Tambahkan soal!"); return; }
+            let counter = 1, valid = true;
+            cards.forEach(card => {
+                const teks = card.querySelector('.man-teks').value;
+                const a = card.querySelector('.man-a').value;
+                const b = card.querySelector('.man-b').value;
+                if (!teks || !a || !b) valid = false;
+                const gambar = card.querySelector('.man-gambar-base64')?.value || "";
+                listSoal.push({
+                    nomor: counter++,
+                    teks, a, b,
+                    c: card.querySelector('.man-c').value,
+                    d: card.querySelector('.man-d').value,
+                    e: card.querySelector('.man-e').value,
+                    kunci: card.querySelector('.man-kunci').value,
+                    skor: parseFloat(card.querySelector('.man-skor').value) || 0,
+                    gambar
+                });
+            });
+            if (!valid) { alert("Lengkapi semua soal!"); return; }
+        }
+
+        const kode = generateKodeUjian();
+        const list = JSON.parse(localStorage.getItem('db_paket_ujian_cbt') || '[]');
+        const newId = Date.now();
+        list.push({
+            id: newId, kelas, mapel, semester, tapel, jenis, tanggal, timer, metode,
+            fileData: fileBase64Data, fileName: fileUploadedName, detailSoal: listSoal,
+            kode: kode
+        });
+        localStorage.setItem('db_paket_ujian_cbt', JSON.stringify(list));
+
+        alert(`✅ Paket ujian berhasil disimpan!\n\nKode Ujian: ${kode}\n\nBerikan kode ini kepada siswa. Siswa tinggal masukkan kode di Menu Siswa.`);
+
+        document.getElementById('form-buat-ujian').reset();
+        document.getElementById('wrapper-soal-manual').innerHTML = "";
+        document.getElementById('wrapper-kunci-upload').innerHTML = "";
+        document.getElementById('preview-upload-guru').style.display = "none";
+        document.getElementById('adm-tapel-custom').classList.add('hidden');
+        fileBase64Data = ""; fileUploadedName = ""; nomorSoalManualCount = 0;
+        aturMetodeSoal();
+        renderTabelUjian();
+        renderRekapNilai();
+    }
+
+    function renderTabelUjian() {
+        const list = JSON.parse(localStorage.getItem('db_paket_ujian_cbt') || '[]');
+        document.querySelector('#tabel-ujian tbody').innerHTML = list.map(u => `
+            <tr>
+                <td>${u.kelas}</td><td>${u.mapel}</td><td>${u.jenis}</td>
+                <td>${u.timer} Menit</td>
+                <td><span style="font-weight:800; font-size:20px; color:#1565c0;">${u.kode || '-'}</span>
+                    <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="salinKode('${u.kode}')">📋 Salin</button></td>
+                <td><button class="btn btn-danger" onclick="hapusSatuJadwal(${u.id})">🗑</button></td>
+            </tr>`).join('');
+    }
+
+    function salinKode(kode) {
+        if (!kode) return;
+        const el = document.createElement('textarea');
+        el.value = kode;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        try {
+            document.execCommand('copy');
+            alert(`✅ Kode ujian "${kode}" berhasil disalin!`);
+        } catch (e) {
+            prompt("Salin kode di bawah ini:", kode);
+        }
+        document.body.removeChild(el);
+    }
+
+    function hapusSatuJadwal(id) {
+        if (!confirm("Hapus?")) return;
+        let list = JSON.parse(localStorage.getItem('db_paket_ujian_cbt') || '[]');
+        list = list.filter(x => x.id !== id);
+        localStorage.setItem('db_paket_ujian_cbt', JSON.stringify(list));
+        renderTabelUjian();
+        renderRekapNilai();
+    }
+
+    function renderRekapNilai() {
+        const rekap = JSON.parse(localStorage.getItem('db_rekap_cbt_siswa') || '[]');
+        document.querySelector('#tabel-rekap-nilai tbody').innerHTML = rekap.map(r => `
+            <tr>
+                <td>${r.nama}</td><td>${r.kelas}</td><td>${r.mapel}</td>
+                <td><b>${r.skorSiswa}</b></td><td>${r.skorMax}</td><td>${r.waktu}</td>
+            </tr>`).join('');
+    }
+
+    function exportToExcel() {
+        const h = JSON.parse(localStorage.getItem('db_rekap_cbt_siswa') || '[]');
+        if (!h.length) { alert("Belum ada data!"); return; }
+        let csv = "\uFEFFNama,Password,TL,Kelas,Absen,Mapel,Skor,Max,Log,Waktu\n" +
+            h.map(r => `"${r.nama}","***","${r.tglLahir}","${r.kelas}","${r.absen}","${r.mapel}","${r.skorSiswa}","${r.skorMax}","${r.rincian}","${r.waktu}"`).join('\n');
+        const b = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = "Rekap_Nilai.csv";
+        a.click();
+    }
+
+    function hapusSemuaData() {
+        if (confirm("Hapus SEMUA?")) { localStorage.clear(); alert("OK"); renderTabelUjian(); renderRekapNilai(); }
+    }
+
+    // ========== SISWA ==========
+    function cekKodeUjian() {
+        const kode = document.getElementById('kode-ujian-input').value.trim();
+        if (!kode) { alert("Masukkan kode ujian!"); return; }
+        const list = JSON.parse(localStorage.getItem('db_paket_ujian_cbt') || '[]');
+        const ujian = list.find(u => u.kode === kode);
+        if (!ujian) { alert("Kode ujian tidak ditemukan!"); return; }
+        kodeUjianAktif = ujian.id;
+        alert(`✅ Kode valid! Ujian: ${ujian.mapel} - ${ujian.jenis} (${ujian.kelas})\nSilakan login dengan nama dan password (tanggal lahir).`);
+    }
+
+    function prosesLoginSiswa() {
+        const nama = document.getElementById('sis-nama').value.trim();
+        const pass = document.getElementById('sis-password').value.trim();
+        if (!nama || !pass) { alert("Isi semua!"); return; }
+
+        // Jika ada kode ujian yang sudah diverifikasi, langsung masuk
+        if (kodeUjianAktif) {
+            const list = JSON.parse(localStorage.getItem('db_paket_ujian_cbt') || '[]');
+            const ujian = list.find(u => u.id == kodeUjianAktif);
+            if (ujian) {
+                sessionSiswa = {
+                    nama, password: pass, tglLahir: pass,
+                    kelas: ujian.kelas, absen: '-', mapel: ujian.mapel
+                };
+                ujianAktifData = ujian;
+                document.getElementById('btn-logout-siswa').classList.remove('hidden');
+                bukaLembarUjianSiswa();
+                return;
+            }
+        }
+
+        // Login biasa
+        sessionSiswa = { nama, password: pass, tglLahir: pass };
+        document.getElementById('lbl-siswa-nama').innerText = nama;
+        document.getElementById('btn-logout-siswa').classList.remove('hidden');
+        switchView('view-siswa-pilih');
+    }
+
+    function validasiDanMulaiUjian() {
+        const kelas = document.getElementById('sis-kelas').value;
+        const absen = document.getElementById('sis-absen').value.trim();
+        const mapel = document.getElementById('sis-mapel').value;
+        if (!kelas || !absen) { alert("Isi kelas & absen!"); return; }
+        const list = JSON.parse(localStorage.getItem('db_paket_ujian_cbt') || '[]');
+        const u = list.find(x => x.kelas.toLowerCase() === kelas.toLowerCase() && x.mapel === mapel);
+        if (!u) { alert("Soal belum tersedia."); return; }
+        sessionSiswa.kelas = kelas; sessionSiswa.absen = absen; sessionSiswa.mapel = mapel;
+        ujianAktifData = u;
+        bukaLembarUjianSiswa();
+    }
+
+    function bukaLembarUjianSiswa() {
+        document.getElementById('lbl-ujian-judul').innerText = `Ujian: ${ujianAktifData.mapel} (${ujianAktifData.jenis}) | Tapel: ${ujianAktifData.tapel}`;
+        document.getElementById('lbl-ujian-peserta').innerText = `${sessionSiswa.nama} (${sessionSiswa.kelas}/${sessionSiswa.absen})`;
+        const area = document.getElementById('kontainer-area-ujian-siswa');
+        area.innerHTML = "";
+        if (ujianAktifData.metode === 'upload') {
+            area.innerHTML = `<div class="split"><div style="flex:3;background:#fff;padding:20px;border-radius:20px;overflow-y:auto;max-height:75vh;"><h4>📄 Dokumen Soal</h4><div id="view-soal-berkas-siswa"></div></div><div style="flex:1;background:#f1f8e9;padding:15px;border-radius:20px;overflow-y:auto;max-height:75vh;" id="lembar-radio-upload-siswa"></div></div>`;
+            const dv = document.getElementById('view-soal-berkas-siswa');
+            if (ujianAktifData.fileData.includes("data:image")) dv.innerHTML = `<img src="${ujianAktifData.fileData}" style="width:100%;border-radius:16px;">`;
+            else if (ujianAktifData.fileData.includes("application/pdf")) dv.innerHTML = `<iframe src="${ujianAktifData.fileData}" style="width:100%;height:70vh;"></iframe>`;
+            const lj = document.getElementById('lembar-radio-upload-siswa');
+            ujianAktifData.detailSoal.forEach(s => {
+                lj.innerHTML += `<div class="pg-row"><p><b>No.${s.nomor}</b></p><div class="pg-options">${['A','B','C','D','E'].map(o=>`<label><input type="radio" name="cbt-${s.nomor}" value="${o}"> ${o}</label>`).join('')}</div></div>`;
+            });
+        } else {
+            const box = document.createElement('div'); box.style.maxHeight="70vh"; box.style.overflowY="auto";
+            ujianAktifData.detailSoal.forEach(s => {
+                const imgHtml = s.gambar ? `<img src="${s.gambar}" class="img-soal-preview">` : '';
+                box.innerHTML += `<div class="pg-row"><p class="soal-text">${s.nomor}. ${s.teks}</p>${imgHtml}<div class="pg-options" style="font-size:17px;">${['A','B','C','D','E'].map(o=>`<label><input type="radio" name="cbt-${s.nomor}" value="${o}"> <b>${o}.</b> ${s[o.toLowerCase()]}</label>`).join('')}</div></div>`;
+            });
+            area.appendChild(box);
+        }
+        switchView('view-siswa-ujian');
+        jalankanTimerCbt(+ujianAktifData.timer);
+    }
+
+    function jalankanTimerCbt(menit) {
+        let t = menit * 60;
+        const display = document.getElementById('countdown-timer');
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            const m = Math.floor(t/60), s = t%60;
+            display.textContent = (m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
+            if (--t < 0) { clearInterval(timerInterval); alert("Waktu habis!"); kalkulasiHasilAkhirSiswa(); }
+        }, 1000);
+    }
+
+    function selesaiUjianTombol() {
+        if (confirm("Selesaikan?")) { clearInterval(timerInterval); timerInterval = null; kalkulasiHasilAkhirSiswa(); }
+    }
+
+    function kalkulasiHasilAkhirSiswa() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        let skor = 0, max = 0, log = [];
+        ujianAktifData.detailSoal.forEach(s => {
+            const el = document.querySelector(`input[name="cbt-${s.nomor}"]:checked`);
+            const ans = el ? el.value : "-";
+            max += s.skor;
+            if (ans === s.kunci) skor += s.skor;
+            log.push(`[${s.nomor}:${ans}]`);
+        });
+        const list = JSON.parse(localStorage.getItem('db_rekap_cbt_siswa') || '[]');
+        list.push({
+            nama: sessionSiswa.nama, password: sessionSiswa.password, tglLahir: sessionSiswa.tglLahir,
+            kelas: sessionSiswa.kelas, absen: sessionSiswa.absen, mapel: sessionSiswa.mapel,
+            skorSiswa: skor, skorMax: max, rincian: log.join(" "), waktu: new Date().toLocaleString("id-ID")
+        });
+        localStorage.setItem('db_rekap_cbt_siswa', JSON.stringify(list));
+        document.getElementById('res-mapel').innerText = sessionSiswa.mapel;
+        document.getElementById('res-skor').innerText = skor;
+        document.getElementById('res-detail-poin').innerText = `Skor benar dari total bobot maksimal: ${max}`;
+        switchView('view-siswa-hasil');
+    }
+</script>
+</body>
+</html>
